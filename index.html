@@ -14,14 +14,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d3b2a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://*.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://*.workers.dev https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="visit-stats" content="anyerafootball">
 <meta name="counter-api" content="/api">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="data-index.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="top"><button class="brand" id="brand" aria-label="Any Era Football, start over">ANY&nbsp;ERA <span>FOOTBALL</span></button></header>
@@ -48,6 +49,7 @@
 <footer><details><summary>How it works</summary>
 <p>Every team is rated from its real scores that season, adjusted for who it played and for how much teams scored in that era. A team’s rating comes from its scores, so an unbeaten champion isn’t always our No. 1. Two teams then play a full game, snap by snap, under modern rules. Run it again and you can get a different result, just like real football.</p>
 <p>Teams from 2004 on also use their real passing, rushing and turnover numbers. Teams from 1956 to 2003 use their real quarterback's numbers. Earlier teams use scores alone, so their stat lines are the least certain. Player stat lines are simulated.</p>
+<p id="privacy" hidden>We count visits anonymously with GoatCounter, without cookies.</p>
 <p>Scores: <a href="https://jhowell.net/cf/scores/ScoresIndex.htm">James Howell</a>. Stats: <a href="https://github.com/sportsdataverse">sportsdataverse</a> (CC BY 4.0, adapted) and <a href="https://github.com/Neil-Paine-1/College-Football-QB-PAR">Neil Paine</a>. Independent fan project, not affiliated with the NCAA or any school.</p></details></footer>
 <nav id="bar" class="bar" aria-label="Game actions" hidden><button id="nw">New matchup</button><button id="ag">Play again</button><button id="sh" class="p">Share</button></nav>
 <dialog id="picker" aria-labelledby="pTitle"><div class="pk">
@@ -56,5 +58,5 @@
   <div id="plist"></div></div></dialog>
 <div id="toast" role="status"></div>
 <noscript>This game needs JavaScript turned on.</noscript>
-<script src="engine.js?v=7"></script><script src="why.js?v=7"></script><script src="app.js?v=7"></script>
+<script src="visits.js?v=8"></script><script src="engine.js?v=8"></script><script src="why.js?v=8"></script><script src="app.js?v=8"></script>
 </body></html>

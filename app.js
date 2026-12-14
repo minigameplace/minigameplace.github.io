@@ -59,7 +59,7 @@ $('brand').onclick=function(){goHome(true)};
 /* ---------- play */
 function link(seed){return'?g='+st.a.year+'-'+st.a.id+'-vs-'+st.b.year+'-'+st.b.id+(st.venue!=='n'?'&at='+st.venue:'')+(st.mode==='time'?'&era=time':'')+'&s='+seed}
 function start(seed,shared,nopush){$('go').disabled=true;$('go').textContent='Kicking off…';setTimeout(function(){try{
-    if(!seed)LIVE.count();seed=seed||Math.floor(Math.random()*1679615).toString(36);G=CFB.simulate(st.a,st.b,seed,{venue:st.venue,mode:st.mode});G.seed=seed;G.A=st.a;G.B=st.b;G.c=colors(st.a,st.b);G.w=WHY.why(G,G.A,G.B);G.url=link(seed);
+    if(!seed){LIVE.count();VISITS.played()}if(shared)VISITS.shared();seed=seed||Math.floor(Math.random()*1679615).toString(36);G=CFB.simulate(st.a,st.b,seed,{venue:st.venue,mode:st.mode});G.seed=seed;G.A=st.a;G.B=st.b;G.c=colors(st.a,st.b);G.w=WHY.why(G,G.A,G.B);G.url=link(seed);
     if(!nopush)history.pushState(null,'',G.url);$('home').hidden=true;$('result').hidden=false;$('bar').hidden=true;document.body.classList.add('res');scrollTo(0,0);board(shared)}finally{$('go').disabled=false;$('go').textContent='Play the game'}},30)}
 $('go').onclick=function(){start()};
 function boardHTML(s,q,done,hot){var T=[G.A,G.B],W=G.w.W;return'<div class="board">'+T.map(function(t,i){return'<div class="bt'+(done&&i!==W?' lose':'')+'"><i style="background:'+G.c[i]+'"></i><div class="n"><small>'+t.year+'</small>'+esc(t.name)+'</div><div class="s'+(hot===i?' pop':'')+'">'+s[i]+'</div></div>'}).join('')+(done?line():'<div class="tick">'+q+'</div>')+'</div>'}
@@ -137,5 +137,6 @@ addEventListener('popstate',function(){if($('picker').open){$('picker').close();
 function boot(){if(/[?&]g=.*[?&]s=/.test(location.search)){$('home').hidden=true;$('result').hidden=false;$('result').innerHTML='<p class="wait">Getting the game ready…</p>'}get('data-index.json',3).then(function(d){IDX=d.map(function(r){var t={id:r[0],name:r[1],c1:'#'+r[2],c2:'#'+r[3],nick:r[4],rg:r[5],alt:r[6],ch:r[7]};t.wt=(r[5][r[5].length-1]>=2025?1:0)*(1+r[7].length);t.key=[r[1],r[6],r[4]].filter(Boolean).map(function(s){return s.toLowerCase().replace(/[^a-z0-9&]/g,'')});BY[t.id]=t;return t});
     $('classics').innerHTML=CLAS.map(function(c,i){var a=BY[c[0]],b=BY[c[2]];return'<button data-i="'+i+'"><i style="background:'+dark(a.c1)+'"></i><span>'+c[1]+' '+esc(a.name)+'</span><em>vs</em><span>'+c[3]+' '+esc(b.name)+'</span><i style="background:'+dark(b.c1)+'"></i></button>'}).join('');
     $('classics').onclick=function(e){var b=e.target.closest('button');if(b){var c=CLAS[b.dataset.i];setPair([c[0],c[1]],[c[2],c[3]],function(){start()})}};route(true)}).catch(function(){$('result').hidden=true;$('home').hidden=false;$('home').innerHTML='<h1>Couldn’t load the teams</h1><p>Check your connection, then try again.</p><button class="go" id="re">Try again</button>';$('re').onclick=function(){location.reload()}})}
+if(document.querySelector('meta[name=visit-stats]').content)$('privacy').hidden=false;
 boot();
 })();
