@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Any Era Football: simulate any college football matchup</title>
+<meta name="description" content="Pick any two college football teams from any two seasons. See the score, the stats and exactly why it happened.">
+<meta property="og:title" content="Any Era Football">
+<meta property="og:description" content="Any two college teams. Any two seasons. Who wins, and why?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://minigameplace.github.io/">
+<meta property="og:image" content="https://minigameplace.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d3b2a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://*.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="counter-api" content="/api">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data-index.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<header class="top"><button class="brand" id="brand" aria-label="Any Era Football, start over">ANY&nbsp;ERA <span>FOOTBALL</span></button></header>
+<main id="app">
+  <section id="home">
+    <h1>Any two teams.<br>Any two seasons.</h1>
+    <div class="cards">
+      <button class="tcard" id="cardA" style="--c:#9e1b32"><span class="yr">2022</span><span class="nm">Alabama</span><span class="rc">&nbsp;</span><span class="ch">Change team</span></button>
+      <div class="vs" aria-hidden="true">VS</div>
+      <button class="tcard" id="cardB" style="--c:#0c2340"><span class="yr">2024</span><span class="nm">Notre Dame</span><span class="rc">&nbsp;</span><span class="ch">Change team</span></button>
+    </div>
+    <button class="go" id="go">Play the game</button>
+    <div class="under"><button id="rand">Surprise me<small>Random matchup</small></button><button id="setBtn" aria-expanded="false" aria-controls="settings">Game settings<small>Neutral field</small></button></div>
+    <div id="settings" hidden>
+      <fieldset class="opt"><legend>Where</legend><div class="seg" id="venue"></div></fieldset>
+      <fieldset class="opt"><legend>Eras</legend><div class="seg" id="mode"></div><p class="hint" id="modeHint"></p></fieldset>
+    </div>
+    <section id="counter" class="counter" hidden><div id="num" class="num">0</div><h2>games played by everyone, all time</h2></section>
+    <section id="pop" hidden><h2 class="sub">Most picked matchups</h2><div id="poplist" class="classics"></div></section>
+    <section id="clas"><h2 class="sub">Try a classic</h2><div id="classics" class="classics"></div></section>
+  </section>
+  <section id="result" hidden aria-live="polite"></section>
+</main>
+<footer><details><summary>How it works</summary>
+<p>Every team is rated from its real scores that season, adjusted for who it played and for how much teams scored in that era. A team’s rating comes from its scores, so an unbeaten champion isn’t always our No. 1. Two teams then play a full game, snap by snap, under modern rules. Run it again and you can get a different result, just like real football.</p>
+<p>Teams from 2004 on also use their real passing, rushing and turnover numbers. Teams from 1956 to 2003 use their real quarterback's numbers. Earlier teams use scores alone, so their stat lines are the least certain. Player stat lines are simulated.</p>
+<p>Scores: <a href="https://jhowell.net/cf/scores/ScoresIndex.htm">James Howell</a>. Stats: <a href="https://github.com/sportsdataverse">sportsdataverse</a> (CC BY 4.0, adapted) and <a href="https://github.com/Neil-Paine-1/College-Football-QB-PAR">Neil Paine</a>. Independent fan project, not affiliated with the NCAA or any school.</p></details></footer>
+<nav id="bar" class="bar" aria-label="Game actions" hidden><button id="nw">New matchup</button><button id="ag">Play again</button><button id="sh" class="p">Share</button></nav>
+<dialog id="picker" aria-labelledby="pTitle"><div class="pk">
+  <div class="pkTop"><button id="pBack" class="back" aria-label="Back">‹</button><h2 id="pTitle">Pick a team</h2><button id="pClose" class="x" aria-label="Close">×</button></div>
+  <input id="q" type="search" placeholder="Search “2019 LSU” or “Nebraska”" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search teams and years">
+  <div id="plist"></div></div></dialog>
+<div id="toast" role="status"></div>
+<noscript>This game needs JavaScript turned on.</noscript>
+<script src="engine.js?v=7"></script><script src="why.js?v=7"></script><script src="app.js?v=7"></script>
+</body></html>
